@@ -4,6 +4,21 @@ ini_set('display_errors', 1);
 
 require_once __DIR__ . '/assets/auth-check.php';
 require_once __DIR__ . '/assets/functions.php';
+
+$today = new DateTime('today', new DateTimeZone('Europe/Stockholm'));
+$weekStart = (clone $today)->modify('monday this week');
+$trainingDays = getTrainingDaysForUser(
+    $_SESSION['user_id'],
+    $weekStart->format('Y-m-d'),
+    $today->format('Y-m-d')
+);
+
+$monthStart = (clone $today)->modify('first day of this month');
+$monthlyTrainingDays = getTrainingDaysForUser(
+    $_SESSION['user_id'],
+    $monthStart->format('Y-m-d'),
+    $today->format('Y-m-d')
+);
 ?>
 <!DOCTYPE html>
 <html lang="sv">
@@ -18,6 +33,9 @@ require_once __DIR__ . '/assets/functions.php';
     <p>Du är inloggad.</p>
     <a href="logout.php">Logga ut</a>
     <a href="log-workout.php">Logga nytt pass</a>
+
+    <p>Loggade träningsdagar den här veckan: <?php echo $trainingDays; ?></p>
+    <p>Loggade träningsdagar den här månaden: <?php echo $monthlyTrainingDays; ?></p>
 
     <h2>Dina pass</h2>
     <a href="log-workout.php">+ Logga nytt pass</a>

@@ -133,6 +133,22 @@ function getWorkoutsForUser($userId)
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+function getTrainingDaysForUser($userId, $startDate, $endDate)
+{
+    global $conn;
+
+    $sql = "SELECT COUNT(DISTINCT date) FROM workouts
+            WHERE user_id = :user_id AND date >= :start_date AND date <= :end_date";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([
+        ':user_id' => $userId,
+        ':start_date' => $startDate,
+        ':end_date' => $endDate
+    ]);
+
+    return (int)$stmt->fetchColumn();
+}
+
 function userOwnsWorkout($workoutId, $userId)
 {
     global $conn;
