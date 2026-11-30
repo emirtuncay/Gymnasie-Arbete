@@ -19,47 +19,88 @@ $monthlyTrainingDays = getTrainingDaysForUser(
     $monthStart->format('Y-m-d'),
     $today->format('Y-m-d')
 );
+
+$yearStart = $today->format('Y-01-01');
+$yearlyTrainingDays = getTrainingDaysForUser(
+    $_SESSION['user_id'],
+    $yearStart,
+    $today->format('Y-m-d')
+);
+
+$workouts = getWorkoutsForUser($_SESSION['user_id']);
 ?>
 <!DOCTYPE html>
 <html lang="sv">
 
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Din träning | Top Set</title>
 </head>
 
 <body>
-    <h1>Välkommen, <?php echo htmlspecialchars($_SESSION['username']); ?>!</h1>
-    <p>Du är inloggad.</p>
-    <a href="logout.php">Logga ut</a>
-    <a href="log-workout.php">Logga nytt pass</a>
+    <header>
+        <p><strong>Top Set</strong></p>
+        <nav aria-label="Huvudmeny">
+            <ul>
+                <li><a href="progress.php">Se progression</a></li>
+                <li><a href="logout.php">Logga ut</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <p>Loggade träningsdagar den här veckan: <?php echo $trainingDays; ?></p>
-    <p>Loggade träningsdagar den här månaden: <?php echo $monthlyTrainingDays; ?></p>
+    <main>
+        <h1>Din träning</h1>
+        <p>Välkommen, <?php echo htmlspecialchars($_SESSION['username']); ?>!</p>
+        <p><strong><a href="log-workout.php">+ Logga nytt pass</a></strong></p>
 
-    <h2>Dina pass</h2>
-    <a href="log-workout.php">+ Logga nytt pass</a>
+        <section aria-labelledby="overview-heading">
+            <h2 id="overview-heading">Träningsöversikt</h2>
+            <dl>
+                <dt>Träningsdagar den här veckan</dt>
+                <dd><strong><?php echo $trainingDays; ?></strong></dd>
+                <dt>Träningsdagar den här månaden</dt>
+                <dd><strong><?php echo $monthlyTrainingDays; ?></strong></dd>
+                <dt>Träningsdagar det här året</dt>
+                <dd><strong><?php echo $yearlyTrainingDays; ?></strong></dd>
+            </dl>
+        </section>
 
-    <?php $workouts = getWorkoutsForUser($_SESSION['user_id']); ?>
+        <section aria-labelledby="workouts-heading">
+            <h2 id="workouts-heading">Dina pass</h2>
 
-    <?php if (empty($workouts)): ?>
-        <p>Inga pass loggade än.</p>
-    <?php else: ?>
-        <ul>
-            <?php foreach ($workouts as $w): ?>
-                <li>
-                    <?php echo htmlspecialchars($w['date']); ?> — <?php echo htmlspecialchars($w['name']); ?>
-                    <a href="workout-detail.php?workout_id=<?php echo (int)$w['id']; ?>">Visa</a>
-                    <form method="POST" action="delete-workout.php" style="display:inline" onsubmit="return confirm('Ta bort passet?');">
-                        <input type="hidden" name="workout_id" value="<?php echo (int)$w['id']; ?>">
-                        <button type="submit">Ta bort</button>
-                    </form>
-                </li>
-            <?php endforeach; ?>
-        </ul>
-    <?php endif; ?>
-    <br>
-    <a href="progress.php">Se progression</a>
+            <?php if (empty($workouts)): ?>
+                <p>Du har inga loggade pass än. Börja med ”Logga nytt pass” ovan.</p>
+            <?php else: ?>
+                <p>Klicka på passets namn för att se övningar och sets. Senaste passen visas först.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Datum</th>
+                            <th scope="col">Pass</th>
+                            <th scope="col">Åtgärd</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($workouts as $w): ?>
+                            <tr>
+                                <td><?php echo htmlspecialchars($w['date']); ?></td>
+                                <td>
+                                    <a href="workout-detail.php?workout_id=<?php echo (int)$w['id']; ?>"><?php echo htmlspecialchars($w['name']); ?></a>
+                                </td>
+                                <td>
+                                    <form method="POST" action="delete-workout.php" onsubmit="return confirm('Ta bort passet?');">
+                                        <input type="hidden" name="workout_id" value="<?php echo (int)$w['id']; ?>">
+                                        <button type="submit">Ta bort</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php endif; ?>
+        </section>
+    </main>
 </body>
 
 </html>

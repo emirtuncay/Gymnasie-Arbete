@@ -6,7 +6,7 @@
 
 ## Teknisk stack
 
-- **Frontend:** HTML, CSS, JavaScript
+- **Frontend:** HTML, CSS, JavaScript   
 - **Backend:** PHP
 - **Databas:** MySQL
 
