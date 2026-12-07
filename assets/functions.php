@@ -149,6 +149,24 @@ function getTrainingDaysForUser($userId, $startDate, $endDate)
     return (int)$stmt->fetchColumn();
 }
 
+function getBestTrainingMonth($userId, $endDate)
+{
+    global $conn;
+
+    $sql = "SELECT YEAR(date) AS training_year,
+                   MONTH(date) AS training_month,
+                   COUNT(DISTINCT date) AS training_days
+            FROM workouts
+            WHERE user_id = :user_id AND date <= :end_date
+            GROUP BY YEAR(date), MONTH(date)
+            ORDER BY training_days DESC, training_year DESC, training_month DESC
+            LIMIT 1";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([':user_id' => $userId, ':end_date' => $endDate]);
+
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
 function userOwnsWorkout($workoutId, $userId)
 {
     global $conn;

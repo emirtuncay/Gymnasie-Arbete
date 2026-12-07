@@ -5,28 +5,6 @@ ini_set('display_errors', 1);
 require_once __DIR__ . '/assets/auth-check.php';
 require_once __DIR__ . '/assets/functions.php';
 
-$today = new DateTime('today', new DateTimeZone('Europe/Stockholm'));
-$weekStart = (clone $today)->modify('monday this week');
-$trainingDays = getTrainingDaysForUser(
-    $_SESSION['user_id'],
-    $weekStart->format('Y-m-d'),
-    $today->format('Y-m-d')
-);
-
-$monthStart = (clone $today)->modify('first day of this month');
-$monthlyTrainingDays = getTrainingDaysForUser(
-    $_SESSION['user_id'],
-    $monthStart->format('Y-m-d'),
-    $today->format('Y-m-d')
-);
-
-$yearStart = $today->format('Y-01-01');
-$yearlyTrainingDays = getTrainingDaysForUser(
-    $_SESSION['user_id'],
-    $yearStart,
-    $today->format('Y-m-d')
-);
-
 $workouts = getWorkoutsForUser($_SESSION['user_id']);
 ?>
 <!DOCTYPE html>
@@ -43,6 +21,7 @@ $workouts = getWorkoutsForUser($_SESSION['user_id']);
         <p><strong>Top Set</strong></p>
         <nav aria-label="Huvudmeny">
             <ul>
+                <li><a href="training-stats.php">Träningsstatistik</a></li>
                 <li><a href="progress.php">Se progression</a></li>
                 <li><a href="logout.php">Logga ut</a></li>
             </ul>
@@ -53,18 +32,6 @@ $workouts = getWorkoutsForUser($_SESSION['user_id']);
         <h1>Din träning</h1>
         <p>Välkommen, <?php echo htmlspecialchars($_SESSION['username']); ?>!</p>
         <p><strong><a href="log-workout.php">+ Logga nytt pass</a></strong></p>
-
-        <section aria-labelledby="overview-heading">
-            <h2 id="overview-heading">Träningsöversikt</h2>
-            <dl>
-                <dt>Träningsdagar den här veckan</dt>
-                <dd><strong><?php echo $trainingDays; ?></strong></dd>
-                <dt>Träningsdagar den här månaden</dt>
-                <dd><strong><?php echo $monthlyTrainingDays; ?></strong></dd>
-                <dt>Träningsdagar det här året</dt>
-                <dd><strong><?php echo $yearlyTrainingDays; ?></strong></dd>
-            </dl>
-        </section>
 
         <section aria-labelledby="workouts-heading">
             <h2 id="workouts-heading">Dina pass</h2>
