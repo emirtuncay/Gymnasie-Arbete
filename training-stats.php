@@ -37,15 +37,11 @@ $monthNames = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Träningsstatistik | Top Set</title>
+    <link rel="stylesheet" href="css/stylesheet.css">
 </head>
 
 <body>
-    <header>
-        <p><strong>Top Set</strong></p>
-        <nav aria-label="Huvudmeny">
-            <a href="dashboard.php">Tillbaka till dashboard</a>
-        </nav>
-    </header>
+    <?php require __DIR__ . '/assets/navigation.php'; ?>
 
     <main>
         <h1>Träningsstatistik</h1>

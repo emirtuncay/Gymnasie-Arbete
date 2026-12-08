@@ -1,0 +1,27 @@
+.site-header,
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+}
+
+.site-header {
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.main-nav {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.main-nav a {
+    display: block;
+    padding-block: 0.5rem;
+}
+
+.main-nav a[aria-current="page"] {
+    font-weight: bold;
+}

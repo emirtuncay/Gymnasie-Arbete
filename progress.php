@@ -15,10 +15,14 @@ if ($selectedId) {
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Progression</title>
+    <link rel="stylesheet" href="css/stylesheet.css">
 </head>
 
 <body>
+    <?php require __DIR__ . '/assets/navigation.php'; ?>
+
     <h1>Din progression</h1>
     <form method="GET" action="progress.php">
         <label for="exercise_id">Övning:</label>
@@ -56,10 +60,6 @@ if ($selectedId) {
         <?php endif; ?>
     <?php endif; ?>
 
-    <br>
-
-
-    <a href="dashboard.php">Tillbaka till dashboard</a>
 </body>
 
 </html>

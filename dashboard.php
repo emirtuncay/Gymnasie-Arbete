@@ -14,19 +14,11 @@ $workouts = getWorkoutsForUser($_SESSION['user_id']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Din träning | Top Set</title>
+    <link rel="stylesheet" href="css/stylesheet.css">
 </head>
 
 <body>
-    <header>
-        <p><strong>Top Set</strong></p>
-        <nav aria-label="Huvudmeny">
-            <ul>
-                <li><a href="training-stats.php">Träningsstatistik</a></li>
-                <li><a href="progress.php">Se progression</a></li>
-                <li><a href="logout.php">Logga ut</a></li>
-            </ul>
-        </nav>
-    </header>
+    <?php require __DIR__ . '/assets/navigation.php'; ?>
 
     <main>
         <h1>Din träning</h1>
